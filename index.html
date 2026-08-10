@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社しろとり | 障がい者グループホーム</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts (M PLUS Rounded 1c) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              pink: '#FF8BA7',
+              pinkLight: '#FFF0F3',
+              pinkHover: '#FF7093',
+              blue: '#5CADF2',
+              blueLight: '#EBF5FF',
+              yellow: '#F8D674',
+              yellowLight: '#FFF9E6',
+              green: '#74C69D',
+              greenLight: '#F0FDF4',
+              text: '#4A4A4A',
+              bg: '#FAF8F5'
+            }
+          },
+          fontFamily: {
+            sans: ['"M PLUS Rounded 1c"', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 30px -5px rgba(255, 139, 167, 0.15)',
+            'soft-blue': '0 10px 30px -5px rgba(92, 173, 242, 0.15)',
+            'card': '0 8px 20px rgba(0, 0, 0, 0.04)',
+          },
+          animation: {
+            'float-slow': 'float 5s ease-in-out infinite',
+            'float-delayed': 'float 5s ease-in-out 2.5s infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-10px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* ユニバーサルデザイン用 CSS */
+    body.hide-ruby rt {
+      display: none;
+    }
+    rt {
+      font-size: 0.6em;
+      color: #FF8BA7;
+      font-weight: bold;
+    }
+    html.text-large {
+      font-size: 118%;
+    }
+    .pastel-gradient {
+      background: linear-gradient(135deg, #FFF0F3 0%, #FFF9E6 50%, #EBF5FF 100%);
+    }
+  </style>
+</head>
+<body class="bg-brand-bg text-brand-text font-sans antialiased selection:bg-brand-pinkLight selection:text-brand-pink">
+
+  <!-- ==========================================
+       1. アクセシビリティ・アクセスコントロールバー
+       ========================================== -->
+  <div class="bg-white border-b border-pink-100 py-2 px-4 sticky top-0 z-50 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2 text-sm">
+      <div class="flex items-center space-x-2">
+        <span class="text-xs bg-brand-pinkLight text-brand-pink font-bold px-2 py-1 rounded-full">やさしい表示機能</span>
+        <span class="text-xs text-gray-500 hidden sm:inline">文字の大きさや「ルビ」を変更できます</span>
+      </div>
+      <div class="flex items-center space-x-3">
+        <!-- ふりがな切り替えボタン -->
+        <div class="flex items-center bg-gray-100 rounded-full p-1 text-xs">
+          <span class="px-2 font-bold text-gray-600">ふりがな:</span>
+          <button id="btn-ruby-on" onclick="toggleRuby(true)" class="px-3 py-1 rounded-full bg-brand-pink text-white font-bold transition">あり</button>
+          <button id="btn-ruby-off" onclick="toggleRuby(false)" class="px-3 py-1 rounded-full text-gray-600 hover:text-brand-pink transition">なし</button>
+        </div>
+        <!-- 文字サイズ切り替えボタン -->
+        <div class="flex items-center bg-gray-100 rounded-full p-1 text-xs">
+          <span class="px-2 font-bold text-gray-600">文字の大きさ:</span>
+          <button id="btn-text-normal" onclick="setTextSize('normal')" class="px-3 py-1 rounded-full bg-brand-blue text-white font-bold transition">標準</button>
+          <button id="btn-text-large" onclick="setTextSize('large')" class="px-3 py-1 rounded-full text-gray-600 hover:text-brand-blue transition">大</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================
+       2. メインヘッダー & ナビゲーション
+       ========================================== -->
+  <header class="bg-white/90 backdrop-blur-md sticky top-[45px] z-40 border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+      <!-- ロゴ -->
+      <a href="#" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-2xl bg-brand-pinkLight flex items-center justify-center text-brand-pink text-xl font-black shadow-inner group-hover:scale-105 transition-transform">
+          🌸
+        </div>
+        <div>
+          <p class="text-xs font-bold text-brand-pink tracking-wider">障がい者グループホーム</p>
+          <h1 class="text-xl font-extrabold text-gray-800 tracking-tight">株式会社しろとり</h1>
+        </div>
+      </a>
+
+      <!-- デスクトップナビ -->
+      <nav class="hidden md:flex items-center space-x-6 font-bold text-gray-700">
+        <a href="#about" class="hover:text-brand-pink transition">しろとりとは</a>
+        <a href="#features" class="hover:text-brand-pink transition">4つの安心</a>
+        <a href="#facilities" class="hover:text-brand-pink transition">施設案内</a>
+        <a href="#recruit" class="hover:text-brand-pink transition">採用情報</a>
+        <a href="#contact" class="bg-brand-pink text-white px-5 py-2.5 rounded-full shadow-soft hover:bg-brand-pinkHover transition transform hover:-translate-y-0.5">
+          見学・ご相談
+        </a>
+      </nav>
+
+      <!-- モバイルメニューボタン -->
+      <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-gray-600 hover:bg-gray-100 focus:outline-none" aria-label="メニューを開く">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+      </button>
+    </div>
+
+    <!-- モバイルドロワーメニュー -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-100 px-4 py-4 space-y-3 font-bold">
+      <a href="#about" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 border-b border-gray-50">しろとりとは</a>
+      <a href="#features" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 border-b border-gray-50">4つの安心</a>
+      <a href="#facilities" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 border-b border-gray-50">施設案内</a>
+      <a href="#recruit" onclick="toggleMobileMenu()" class="block py-2 text-gray-700 border-b border-gray-50">採用情報</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block w-full text-center bg-brand-pink text-white py-3 rounded-2xl shadow-soft">見学・ご相談</a>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       3. ヒーローセクション（ファーストビュー）
+       ========================================== -->
+  <section class="pastel-gradient relative overflow-hidden py-16 md:py-24">
+    <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-2 gap-12 items-center">
+      
+      <!-- テキストコンテンツ -->
+      <div class="space-y-6 text-center md:text-left">
+        <div class="inline-flex items-center space-x-2 bg-white/80 backdrop-blur px-4 py-2 rounded-full shadow-sm">
+          <span class="text-xl">✨</span>
+          <span class="text-sm font-bold text-gray-700"><ruby>安心<rt>あんしん</rt></ruby>と<ruby>笑顔<rt>えがお</rt></ruby>があふれる、あたたかな<ruby>住<rt>す</rt></ruby>まい</span>
+        </div>
+        
+        <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-gray-800 leading-tight">
+          <ruby>自<rt>じ</rt></ruby><ruby>分<rt>ぶん</rt></ruby>らしく、<br class="hidden sm:inline" />
+          <span class="text-brand-pink font-extrabold"><ruby>家<rt>いえ</rt></ruby>のようにくつろげる</span><ruby>場所<rt>ばしょ</rt></ruby>。
+        </h2>
+
+        <p class="text-base md:text-lg text-gray-600 font-medium leading-relaxed">
+          株式会社しろとりは、ご<ruby>入居者<rt>にゅうきょしゃ</rt></ruby><ruby>様<rt>さま</rt></ruby>一人ひとりの想いやペースを大切にする障がい者グループホームです。<ruby>夜間<rt>やかん</rt></ruby>も365日スタッフが<ruby>常駐<rt>じょうちゅう</rt></ruby>し、温かいお食事と快適な環境でお迎えします。
+        </p>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+          <a href="#contact" class="inline-flex justify-center items-center px-8 py-4 bg-brand-pink text-white text-lg font-bold rounded-full shadow-soft hover:bg-brand-pinkHover hover:scale-105 transition transform">
+            <span>見学・入居のご相談</span>
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+          </a>
+          <a href="#recruit" class="inline-flex justify-center items-center px-8 py-4 bg-white text-brand-blue text-lg font-bold rounded-full shadow-soft-blue border-2 border-brand-blueLight hover:bg-brand-blueLight transition transform hover:-translate-y-0.5">
+            <span>スタッフ採用情報</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- ビジュアルカード -->
+      <div class="relative flex justify-center items-center">
+        <!-- 浮遊背景オブジェクト -->
+        <div class="absolute -top-6 -left-6 w-32 h-32 bg-brand-pink/20 rounded-full filter blur-xl animate-float-slow"></div>
+        <div class="absolute -bottom-6 -right-6 w-40 h-40 bg-brand-blue/20 rounded-full filter blur-xl animate-float-delayed"></div>
+
+        <!-- イラスト・写真風カード -->
+        <div class="relative bg-white p-6 rounded-3xl shadow-soft max-w-sm w-full border-4 border-white transform rotate-1 hover:rotate-0 transition duration-300">
+          <div class="aspect-video bg-gradient-to-tr from-orange-100 to-pink-100 rounded-2xl flex items-center justify-center text-6xl mb-4 shadow-inner">
+            🏡🌸
+          </div>
+          <div class="space-y-3">
+            <div class="flex items-center space-x-2 text-xs font-bold text-brand-pink">
+              <span class="bg-brand-pinkLight px-2.5 py-1 rounded-full">手作り夕食</span>
+              <span class="bg-brand-blueLight text-brand-blue px-2.5 py-1 rounded-full">全室Wi-Fi</span>
+              <span class="bg-brand-yellowLight text-amber-600 px-2.5 py-1 rounded-full">夜間365日</span>
+            </div>
+            <h3 class="font-bold text-gray-800 text-lg">みんなの「笑顔」を守る快適な我が家</h3>
+            <p class="text-xs text-gray-500 leading-relaxed">
+              ヨシケイの安全な食材を使用した温かい手作りごはんを用意して、毎日のお帰りをお待ちしています。
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       4. 特長セクション（しろとり 4つの安心）
+       ========================================== -->
+  <section id="features" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-16 space-y-3">
+        <span class="text-sm font-bold text-brand-pink bg-brand-pinkLight px-4 py-1.5 rounded-full">4つのこだわり</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800">
+          <ruby>安心<rt>あんしん</rt></ruby>して<ruby>暮<rt>く</rt></ruby>らせる理由
+        </h2>
+        <p class="text-gray-600 text-base">ご入居者様にも、ご家族様にも、心から喜んでいただける安心の環境を整えています。</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- 特長カード 1 -->
+        <div class="bg-brand-pinkLight/50 p-8 rounded-3xl border border-pink-100 flex flex-col md:flex-row items-start gap-6 hover:shadow-soft transition">
+          <div class="w-16 h-16 bg-white text-brand-pink text-3xl rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
+            🍲
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-gray-800">
+              <ruby>手作<rt>てづく</rt></ruby>りの<ruby>温<rt>あたた</rt></ruby>かいお<ruby>食事<rt>しょくじ</rt></ruby>
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              夕食には安全でおいしい「<strong class="text-brand-pink">ヨシケイ</strong>」の食材を使用。バランスのとれた温かい手作り料理を毎日提供します。食事の楽しさと栄養面をしっかりサポートします。
+            </p>
+          </div>
+        </div>
+
+        <!-- 特長カード 2 -->
+        <div class="bg-brand-blueLight/50 p-8 rounded-3xl border border-blue-100 flex flex-col md:flex-row items-start gap-6 hover:shadow-soft-blue transition">
+          <div class="w-16 h-16 bg-white text-brand-blue text-3xl rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
+            🌙
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-gray-800">
+              <ruby>夜間<rt>やかん</rt></ruby>365<ruby>日<rt>にち</rt></ruby> スタッフ<ruby>常駐<rt>じょうちゅう</rt></ruby>
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              夜間や体調不良時など、万が一の緊急時にもすぐに駆けつけられるよう、365日夜間も専門の支援スタッフが施設内に常駐しています。
+            </p>
+          </div>
+        </div>
+
+        <!-- 特長カード 3 -->
+        <div class="bg-brand-yellowLight/50 p-8 rounded-3xl border border-yellow-100 flex flex-col md:flex-row items-start gap-6 hover:shadow-card transition">
+          <div class="w-16 h-16 bg-white text-amber-500 text-3xl rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
+            📶
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-gray-800">
+              <ruby>全室<rt>ぜんしつ</rt></ruby> Wi-Fi<ruby>完備<rt>かんび</rt></ruby>で<ruby>快適<rt>かいてき</rt></ruby>
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              すべての居室に高速インターネット（Wi-Fi）を完備。自室で動画を楽しんだり、家族や友人との連絡もストレスなく快適に行えます。
+            </p>
+          </div>
+        </div>
+
+        <!-- 特長カード 4 -->
+        <div class="bg-brand-greenLight/50 p-8 rounded-3xl border border-green-100 flex flex-col md:flex-row items-start gap-6 hover:shadow-card transition">
+          <div class="w-16 h-16 bg-white text-brand-green text-3xl rounded-2xl flex items-center justify-center shrink-0 shadow-sm">
+            🤝
+          </div>
+          <div class="space-y-2">
+            <h3 class="text-xl font-bold text-gray-800">
+              <ruby>地域<rt>ちいき</rt></ruby>や<ruby>医療<rt>いりょう</rt></ruby>とのしっかりした<ruby>連携<rt>れんけい</rt></ruby>
+            </h3>
+            <p class="text-sm text-gray-600 leading-relaxed">
+              近隣の医療機関や関係機関とスムーズに連携。日常生活の自立に向けた支援はもちろん、日々の健康管理までトータルで支えます。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       5. 施設案内セクション（タブ切り替え）
+       ========================================== -->
+  <section id="facilities" class="py-20 bg-brand-bg border-t border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+        <span class="text-sm font-bold text-brand-blue bg-brand-blueLight px-4 py-1.5 rounded-full">グループホームのご紹介</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800">
+          <ruby>施設<rt>しせつ</rt></ruby><ruby>案内<rt>あんない</rt></ruby>
+        </h2>
+        <p class="text-gray-600 text-base">安心してお過ごしいただける各施設のご案内です。</p>
+      </div>
+
+      <!-- タブ切り替えボタン -->
+      <div class="flex justify-center gap-4 mb-8">
+        <button id="tab-btn-mizukaido" onclick="switchTab('mizukaido')" class="px-6 py-3 rounded-2xl font-bold text-lg bg-brand-pink text-white shadow-soft transition">
+          しろとり水海道（稼働中）
+        </button>
+        <button id="tab-btn-noritake" onclick="switchTab('noritake')" class="px-6 py-3 rounded-2xl font-bold text-lg bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition">
+          しろとり則武（新規オープン）
+        </button>
+      </div>
+
+      <!-- タブコンテンツ 1: しろとり水海道 -->
+      <div id="tab-content-mizukaido" class="bg-white p-8 md:p-10 rounded-3xl shadow-card">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <span class="bg-emerald-100 text-emerald-700 text-xs font-bold px-3 py-1 rounded-full">稼働中拠点</span>
+            <h3 class="text-2xl font-extrabold text-gray-800">しろとり水海道</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              落ち着いた環境で、一人ひとりが自分の時間をゆったりと過ごせるあたたかなグループホームです。経験豊富なスタッフがしっかりサポートいたします。
+            </p>
+            
+            <dl class="space-y-2 text-sm border-t border-gray-100 pt-4">
+              <div class="flex">
+                <dt class="w-24 font-bold text-gray-500">所在地：</dt>
+                <dd class="text-gray-800">公式ホームページより詳細所在地をご確認ください</dd>
+              </div>
+              <div class="flex">
+                <dt class="w-24 font-bold text-gray-500">設備：</dt>
+                <dd class="text-gray-800">全室Wi-Fi、エアコン、個室、手作り夕食（ヨシケイ）</dd>
+              </div>
+              <div class="flex">
+                <dt class="w-24 font-bold text-gray-500">体制：</dt>
+                <dd class="text-gray-800">365日夜間スタッフ常駐</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="bg-brand-pinkLight h-64 rounded-2xl flex flex-col items-center justify-center text-brand-pink border border-pink-100">
+            <span class="text-5xl mb-2">🏠✨</span>
+            <span class="font-bold text-sm">温かいリビングと快適なプライベート空間</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- タブコンテンツ 2: しろとり則武 -->
+      <div id="tab-content-noritake" class="hidden bg-white p-8 md:p-10 rounded-3xl shadow-card">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+          <div class="space-y-4">
+            <span class="bg-brand-pinkLight text-brand-pink text-xs font-bold px-3 py-1 rounded-full">新規オープン予定／最新施設</span>
+            <h3 class="text-2xl font-extrabold text-gray-800">しろとり則武</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">
+              新しいキレイな施設で、心機一転スタート！バリアフリーに配慮された最新の設備と、気持ちの良い住空間でお迎えします。
+            </p>
+            
+            <dl class="space-y-2 text-sm border-t border-gray-100 pt-4">
+              <div class="flex">
+                <dt class="w-24 font-bold text-gray-500">状態：</dt>
+                <dd class="text-brand-pink font-bold">新規オープン拠点・入居受付中</dd>
+              </div>
+              <div class="flex">
+                <dt class="w-24 font-bold text-gray-500">設備：</dt>
+                <dd class="text-gray-800">全室Wi-Fi、バリアフリー仕様、個室エアコン完備</dd>
+              </div>
+              <div class="flex">
+                <dt class="w-24 font-bold text-gray-500">体制：</dt>
+                <dd class="text-gray-800">365日夜間スタッフ常駐</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="bg-brand-blueLight h-64 rounded-2xl flex flex-col items-center justify-center text-brand-blue border border-blue-100">
+            <span class="text-5xl mb-2">✨🏡</span>
+            <span class="font-bold text-sm">キレイで清潔な最新設備</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================
+       6. 採用情報セクション（求職者向け）
+       ========================================== -->
+  <section id="recruit" class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="bg-gradient-to-r from-brand-pinkLight via-brand-yellowLight to-brand-blueLight p-8 md:p-12 rounded-3xl border border-pink-100 relative overflow-hidden">
+        
+        <div class="max-w-3xl space-y-6 relative z-10">
+          <div class="inline-flex items-center space-x-2 bg-white/80 px-4 py-1.5 rounded-full text-xs font-bold text-brand-pink shadow-sm">
+            <span>🤝 スタッフ採用強化中！</span>
+          </div>
+
+          <h2 class="text-3xl md:text-4xl font-black text-gray-800 leading-tight">
+            「福祉の仕事をもっと温かく、<br class="hidden sm:inline" />もっと笑顔になれる場所へ」
+          </h2>
+
+          <p class="text-gray-700 text-sm md:text-base leading-relaxed">
+            株式会社しろとりでは、一緒に働いてくださる新規スタッフを積極募集しています！未経験の方も大歓迎。温かいアットホームな環境で、ご入居者様の「自分らしい暮らし」を優しく支えてみませんか？
+          </p>
+
+          <div class="grid sm:grid-cols-3 gap-4 py-2">
+            <div class="bg-white/90 p-4 rounded-2xl text-center shadow-sm">
+              <span class="block text-2xl mb-1">🌱</span>
+              <span class="font-bold text-xs text-gray-800">未経験・ブランクOK</span>
+            </div>
+            <div class="bg-white/90 p-4 rounded-2xl text-center shadow-sm">
+              <span class="block text-2xl mb-1">⏰</span>
+              <span class="font-bold text-xs text-gray-800">夜間・日勤 選べるシフト</span>
+            </div>
+            <div class="bg-white/90 p-4 rounded-2xl text-center shadow-sm">
+              <span class="block text-2xl mb-1">😊</span>
+              <span class="font-bold text-xs text-gray-800">風通しの良い職場</span>
+            </div>
+          </div>
+
+          <!-- engage（エンゲージ）へのリンクボタン -->
+          <div class="pt-4">
+            <a href="https://en-gage.net/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-3 bg-brand-pink text-white font-extrabold px-8 py-4 rounded-full shadow-soft hover:bg-brand-pinkHover hover:scale-105 transition transform">
+              <span>engage 採用特設ページを見る</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+            </a>
+            <p class="text-xs text-gray-500 mt-2">※外部の採用ページ（engage）に移動します</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       7. お問い合わせ・CTAセクション
+       ========================================== -->
+  <section id="contact" class="py-20 bg-brand-bg">
+    <div class="max-w-4xl mx-auto px-4 text-center space-y-8">
+      <div class="space-y-3">
+        <span class="text-sm font-bold text-brand-pink bg-brand-pinkLight px-4 py-1.5 rounded-full">見学・体験入居・ご相談</span>
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-800">
+          まずはお気軽にご連絡ください
+        </h2>
+        <p class="text-gray-600 text-sm md:text-base">
+          「まずは見学してみたい」「詳しい料金を知りたい」など、どのようなことでも丁寧にお応えいたします。
+        </p>
+      </div>
+
+      <div class="bg-white p-8 md:p-12 rounded-3xl shadow-card space-y-6 max-w-2xl mx-auto">
+        <div class="space-y-2">
+          <p class="text-xs font-bold text-gray-500">お電話での問い合わせ</p>
+          <a href="https://www.sirotori.com/" target="_blank" rel="noopener noreferrer" class="text-2xl md:text-3xl font-extrabold text-brand-pink hover:underline block">
+            公式Webサイト（sirotori.com）へ
+          </a>
+          <p class="text-xs text-gray-400">※詳細な連絡先・電話番号は公式サイトに記載されています</p>
+        </div>
+
+        <div class="pt-4 border-t border-gray-100 flex flex-col sm:flex-row justify-center gap-4">
+          <a href="https://www.sirotori.com/" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto px-8 py-4 bg-brand-blue text-white font-bold rounded-full shadow-soft-blue hover:bg-blue-600 transition">
+            公式サイトで詳細を見る
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       8. フッター
+       ========================================== -->
+  <footer class="bg-white border-t border-gray-100 py-12">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6 text-center md:text-left">
+      <div>
+        <a href="#" class="text-lg font-bold text-gray-800">株式会社しろとり</a>
+        <p class="text-xs text-gray-500 mt-1">障がい者グループホーム（しろとり水海道 / しろとり則武）</p>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-xs font-bold text-gray-600">
+        <a href="#about" class="hover:text-brand-pink">しろとりとは</a>
+        <a href="#features" class="hover:text-brand-pink">4つの安心</a>
+        <a href="#facilities" class="hover:text-brand-pink">施設案内</a>
+        <a href="#recruit" class="hover:text-brand-pink">採用情報</a>
+        <a href="https://www.sirotori.com/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-pink">運営会社概要</a>
+      </div>
+
+      <p class="text-xs text-gray-400">
+        &copy; 株式会社しろとり All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       JavaScript（インタラクション制御）
+       ========================================== -->
+  <script>
+    // ルビ（ふりがな）表示切り替え
+    function toggleRuby(show) {
+      const body = document.body;
+      const btnOn = document.getElementById('btn-ruby-on');
+      const btnOff = document.getElementById('btn-ruby-off');
+
+      if (show) {
+        body.classList.remove('hide-ruby');
+        btnOn.className = 'px-3 py-1 rounded-full bg-brand-pink text-white font-bold transition';
+        btnOff.className = 'px-3 py-1 rounded-full text-gray-600 hover:text-brand-pink transition';
+      } else {
+        body.classList.add('hide-ruby');
+        btnOff.className = 'px-3 py-1 rounded-full bg-brand-pink text-white font-bold transition';
+        btnOn.className = 'px-3 py-1 rounded-full text-gray-600 hover:text-brand-pink transition';
+      }
+    }
+
+    // 文字サイズ切り替え
+    function setTextSize(size) {
+      const html = document.documentElement;
+      const btnNormal = document.getElementById('btn-text-normal');
+      const btnLarge = document.getElementById('btn-text-large');
+
+      if (size === 'large') {
+        html.classList.add('text-large');
+        btnLarge.className = 'px-3 py-1 rounded-full bg-brand-blue text-white font-bold transition';
+        btnNormal.className = 'px-3 py-1 rounded-full text-gray-600 hover:text-brand-blue transition';
+      } else {
+        html.classList.remove('text-large');
+        btnNormal.className = 'px-3 py-1 rounded-full bg-brand-blue text-white font-bold transition';
+        btnLarge.className = 'px-3 py-1 rounded-full text-gray-600 hover:text-brand-blue transition';
+      }
+    }
+
+    // 施設案内のタブ切り替え
+    function switchTab(facility) {
+      const btnMizukaido = document.getElementById('tab-btn-mizukaido');
+      const btnNoritake = document.getElementById('tab-btn-noritake');
+      const contentMizukaido = document.getElementById('tab-content-mizukaido');
+      const contentNoritake = document.getElementById('tab-content-noritake');
+
+      if (facility === 'mizukaido') {
+        btnMizukaido.className = 'px-6 py-3 rounded-2xl font-bold text-lg bg-brand-pink text-white shadow-soft transition';
+        btnNoritake.className = 'px-6 py-3 rounded-2xl font-bold text-lg bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition';
+        contentMizukaido.classList.remove('hidden');
+        contentNoritake.classList.add('hidden');
+      } else {
+        btnNoritake.className = 'px-6 py-3 rounded-2xl font-bold text-lg bg-brand-pink text-white shadow-soft transition';
+        btnMizukaido.className = 'px-6 py-3 rounded-2xl font-bold text-lg bg-white text-gray-600 hover:bg-gray-100 border border-gray-200 transition';
+        contentNoritake.classList.remove('hidden');
+        contentMizukaido.classList.add('hidden');
+      }
+    }
+
+    // モバイルメニュー切り替え
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      menu.classList.toggle('hidden');
+    }
+  </script>
+</body>
+</html>

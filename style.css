@@ -1,0 +1,153 @@
+@charset "UTF-8";
+
+/* ==========================================
+   1. Google Fonts & ベーススタイル
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+
+:root {
+  --brand-pink: #FF8BA7;
+  --brand-pink-light: #FFF0F3;
+  --brand-pink-hover: #FF7093;
+  --brand-blue: #5CADF2;
+  --brand-blue-light: #EBF5FF;
+  --brand-yellow: #F8D674;
+  --brand-yellow-light: #FFF9E6;
+  --brand-green: #74C69D;
+  --brand-green-light: #F0FDF4;
+  --brand-text: #4A4A4A;
+  --brand-bg: #FAF8F5;
+}
+
+body {
+  font-family: "M PLUS Rounded 1c", sans-serif;
+  background-color: var(--brand-bg);
+  color: var(--brand-text);
+  line-height: 1.7;
+}
+
+/* ==========================================
+   2. ユニバーサルデザイン用スタイル
+   ========================================== */
+
+/* ふりがな（ルビ）の非表示制御 */
+body.hide-ruby rt {
+  display: none;
+}
+
+/* ルビの読みやすさ調整 */
+rt {
+  font-size: 0.65em;
+  color: var(--brand-pink);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* 文字サイズ「大」切り替え用 */
+html.text-large {
+  font-size: 118%;
+}
+
+/* スムーススクロールオフセット調整 (固定ヘッダー対策) */
+html {
+  scroll-padding-top: 110px;
+}
+
+/* ==========================================
+   3. パステルグラデーション & 背景装飾
+   ========================================== */
+.pastel-gradient {
+  background: linear-gradient(135deg, #FFF0F3 0%, #FFF9E6 50%, #EBF5FF 100%);
+}
+
+.pastel-card-bg {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+}
+
+/* ==========================================
+   4. カスタムアニメーション (浮遊エフェクト)
+   ========================================== */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.03);
+    opacity: 0.95;
+  }
+}
+
+.animate-float-slow {
+  animation: float 5s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+  animation: float 5s ease-in-out 2.5s infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
+}
+
+/* ==========================================
+   5. ドロップシャドウ & カード装飾
+   ========================================== */
+.shadow-soft-pink {
+  box-shadow: 0 10px 30px -5px rgba(255, 139, 167, 0.25);
+}
+
+.shadow-soft-blue {
+  box-shadow: 0 10px 30px -5px rgba(92, 173, 242, 0.25);
+}
+
+.shadow-card-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.shadow-card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.08);
+}
+
+/* ==========================================
+   6. UIパーツ・ボタン調整
+   ========================================== */
+.btn-toggle-active {
+  background-color: var(--brand-pink) !important;
+  color: #ffffff !important;
+  font-weight: 700;
+}
+
+.btn-toggle-inactive {
+  background-color: transparent;
+  color: #6B7280;
+}
+
+.btn-toggle-inactive:hover {
+  color: var(--brand-pink);
+}
+
+/* フォーカス時のアクセシビリティリング */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--brand-pink);
+  outline-offset: 2px;
+}
+
+/* レスポンシブ微調整 */
+@media (max-width: 640px) {
+  rt {
+    font-size: 0.6em;
+  }
+}
